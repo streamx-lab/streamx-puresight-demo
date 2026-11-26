@@ -30,15 +30,9 @@ streamx:
 
             image:
               facet: false
-              element-selector: >-
-                (//*[local-name()='img'][normalize-space(@src) != '']
-                  [@id='main-image' or ancestor::*[@id='main-image']]/@src)[1]
-                |
-                //*[local-name()='meta'][@property='og:image']
-                  [not(//*[local-name()='img'][normalize-space(@src) != '']
-                    [@id='main-image' or ancestor::*[@id='main-image']])]/@content
+              element-selector: "//*[local-name()='meta'][@property='og:image']"
               key: image
-              value-selector: "string(.)"
+              value-selector: "./@content"
               value-processors:
                 - name: trim
 

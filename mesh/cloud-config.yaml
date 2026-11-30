@@ -12,10 +12,10 @@ global:
           count: 2.0
 clusters:
   eu-west-gra-edge:
-    enabled: false
+    enabled: true
     overlay: {}
   eu-west-gra-processing:
-    enabled: false
+    enabled: true
     overlay: {}
   ca-east-bhs-edge:
     enabled: true

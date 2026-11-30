@@ -5,8 +5,14 @@ clusters:
     enabled: false
     overlay: {}
   eu-west-gra-edge:
-    enabled: true
+    enabled: false
     overlay: {}
   eu-west-gra-processing:
+    enabled: false
+    overlay: {}
+  eu-west-par-edge:
+    enabled: true
+    overlay: {}
+  eu-west-par-processing:
     enabled: true
     overlay: {}

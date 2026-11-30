@@ -15,8 +15,8 @@ clusters:
     enabled: true
     overlay: {}
   eu-west-gra-processing:
-    enabled: false
+    enabled: true
     overlay: {}
   ca-east-bhs-edge:
-    enabled: false
+    enabled: true
     overlay: {}

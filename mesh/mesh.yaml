@@ -33,7 +33,7 @@ descriptors:
         size: 5Gi
     containers:
       processor:
-        image: ghcr.io/streamx-com/streamx-blueprints/local-references-rewriter:3.0.19-native
+        image: ghcr.io/streamx-hub/streamx-blueprints/local-references-rewriter:3.0.29-native
         incoming:
           incoming-pages: {}
           optimized-assets:

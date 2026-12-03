@@ -7,3 +7,4 @@ format_search_template V1.0.0.6.3__products_search_template
 format_search_template V1.0.0.6.4__pages_search_template
 format_search_template V1.0.0.6.5__pages_article_metadata_search_template
 format_search_template V1.0.0.6.13__header_suggestions_search_template
+format_search_template V1.0.0.6.14__fix_header_suggestions_search_template

@@ -143,7 +143,7 @@
   z-index: 1;
 }
 
-.puresight-header-search .stx-query-input__suggestions-wrapper:empty {
+.puresight-header-search .stx-query-input__suggestions-wrapper:not(:has(.stx-suggestion__item)) {
   display: none;
 }
 

@@ -1,0 +1,46 @@
+POST /_scripts/suggestions
+Content-Type: application/json
+
+{
+  "script": {
+    "lang": "mustache",
+    "source": "
+    {
+      \"size\": 10,
+      \"_source\": [\"type\", \"namespace\", \"payload.title\", \"payload.name\", \"payload.label\"],
+      \"query\": {
+        {{#query}}
+        \"bool\": {
+          \"filter\": [
+            {
+              \"bool\": {
+                \"should\": [
+                  { \"terms\": { \"type.keyword\": [\"data/product\", \"product/simple\", \"product/master\"] } },
+                  { \"terms\": { \"type.keyword\": [\"article\", \"/conf/puresight/settings/wcm/templates/blog-article-page-template\"] } },
+                  { \"term\": { \"payload.facets.content_type_level0.keyword\": \"article\" } }
+                ],
+                \"minimum_should_match\": 1
+              }
+            }
+            {{#namespace}},
+            { \"prefix\": { \"namespace.keyword\": { \"value\": {{#toJson}}namespace{{/toJson}}, \"case_insensitive\": true } } }
+            {{/namespace}}
+          ],
+          \"must\": [
+            {
+              \"multi_match\": {
+                \"query\": {{#toJson}}query{{/toJson}},
+                \"type\": \"bool_prefix\",
+                \"fields\": [\"payload.title^3\", \"payload.name^3\", \"payload.label\", \"payload.description\", \"payload.content\"]
+              }
+            }
+          ]
+        }
+        {{/query}}
+        {{^query}}
+        \"match_none\": {}
+        {{/query}}
+      }
+    }"
+  }
+}

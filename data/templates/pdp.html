@@ -1,3 +1,6 @@
+{%- macro formatMeasurement(value) -%}
+  {{- (value ~ "") | split('(?:[.]0+|(?<=[.][0-9]{1,})0+)$', 2) | first -}}
+{%- endmacro -%}
 <!DOCTYPE html>
 <html class="be-vietnam-pro" lang="en">
 
@@ -76,7 +79,7 @@
         </p>
         <p class="text-gray-500">
           <span class="font-bold">Size:</span>
-          {% for attr in attributes %}{% if attr.name == "height" %}{% for v in attr.values %}{{ v.value }}{% endfor %}{% endif %}{% endfor %}x{% for attr in attributes %}{% if attr.name == "width" %}{% for v in attr.values %}{{ v.value }}{% endfor %}{% endif %}{% endfor %}x{% for attr in attributes %}{% if attr.name == "length" %}{% for v in attr.values %}{{ v.value }}{% endfor %}{% endif %}{% endfor %} cm
+          {% for attr in attributes %}{% if attr.name == "height" %}{% for v in attr.values %}{{ formatMeasurement(v.value) }}{% endfor %}{% endif %}{% endfor %}x{% for attr in attributes %}{% if attr.name == "width" %}{% for v in attr.values %}{{ formatMeasurement(v.value) }}{% endfor %}{% endif %}{% endfor %}x{% for attr in attributes %}{% if attr.name == "length" %}{% for v in attr.values %}{{ formatMeasurement(v.value) }}{% endfor %}{% endif %}{% endfor %} cm
         </p>
         <hr class="my-4 md:my-6 border-gray-200"/>
         <p class="text-gray-500">

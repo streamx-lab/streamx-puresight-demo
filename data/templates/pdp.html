@@ -1,6 +1,14 @@
 {%- macro formatMeasurement(value) -%}
   {{- (value ~ "") | split('(?:[.]0+|(?<=[.][0-9]{1,})0+)$', 2) | first -}}
 {%- endmacro -%}
+{%- macro formatPrice(value) -%}
+  {%- if value == (value ~ "") -%}
+    {%- set parts = value | split('[.]', 2) -%}
+    {{- parts[0] -}}.{{- ((parts[1] | default("")) ~ "00") | slice(0, 2) -}}
+  {%- else -%}
+    {{- value | numberformat("0.00") -}}
+  {%- endif -%}
+{%- endmacro -%}
 <!DOCTYPE html>
 <html class="be-vietnam-pro" lang="en">
 
@@ -86,12 +94,12 @@
           {{description}}
         </p>
         <hr class="my-4 md:my-6 border-gray-200"/>
-        {% if price.value %}
+        {% if price.value is not empty %}
         <div class="flex flex-row py-4 items-center gap-3">
           <p class="text-lg font-bold">
             <span class="text-zinc-700">from</span>
           </p>
-          <h2 class="price-text-color text-5xl font-bold">{{price.value}}&euro;</h2>
+          <h2 class="price-text-color text-5xl font-bold">{{ formatPrice(price.value) }}&euro;</h2>
         </div>
         {% endif %}
         <button type="submit"

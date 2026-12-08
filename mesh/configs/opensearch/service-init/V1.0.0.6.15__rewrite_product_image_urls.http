@@ -1,0 +1,13 @@
+PUT /_ingest/pipeline/puresight-product-webp
+
+{
+  "description": "Use StreamX WebP assets for indexed PureSight product images",
+  "processors": [
+    {
+      "script": {
+        "lang": "painless",
+        "source": "void useWebp(def image, String prefix) {\n  if (!(image instanceof Map) || !(image.url instanceof String)) return;\n  String url = image.url;\n  if (!url.startsWith(prefix) || !url.endsWith('.jpg')) return;\n  int extension = url.indexOf('.', url.lastIndexOf('/') + 1);\n  image.url = url.substring(0, extension) + '-optimized.webp';\n}\n\nif (!(ctx.payload instanceof Map)) return;\nString prefix = '/https_storage.googleapis.com/puresight-pim-images/original/';\nuseWebp(ctx.payload.primaryImage, prefix);\nif (ctx.payload.gallery instanceof List) {\n  for (def image : ctx.payload.gallery) {\n    useWebp(image, prefix);\n  }\n}"
+      }
+    }
+  ]
+}

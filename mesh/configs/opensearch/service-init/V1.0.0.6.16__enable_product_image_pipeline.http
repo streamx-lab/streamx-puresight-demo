@@ -1,0 +1,5 @@
+PUT /default/_settings
+
+{
+  "index.final_pipeline": "puresight-product-webp"
+}

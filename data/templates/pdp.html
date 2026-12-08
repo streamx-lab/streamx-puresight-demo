@@ -1,9 +1,28 @@
 {%- macro formatMeasurement(value) -%}
-  {%- set rounded = value | roundDecimal(1) -%}
-  {%- if rounded is null -%}
-    {{- value -}}
+  {%- set measurement = (value ~ "") | trim -%}
+  {%- if measurement | split('^[+-]?[0-9]+(?:[.][0-9]+)?$') | length == 0 -%}
+    {%- set digits = {"0": 0, "1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "9": 9} -%}
+    {%- set parts = (measurement | split('^[+-]', 2) | last) | split('[.]', 2) -%}
+    {%- set whole = parts[0] -%}
+    {%- set fraction = (parts[1] | default("")) ~ "00" -%}
+    {%- set tenths = digits[fraction | slice(0, 1)] -%}
+    {%- if digits[fraction | slice(1, 2)] >= 5 -%}
+      {%- set tenths = tenths + 1 -%}
+    {%- endif -%}
+    {%- if tenths == 10 -%}
+      {%- set roundedWhole = 0.0 -%}
+      {%- for digit in whole | split('') -%}
+        {%- set roundedWhole = roundedWhole * 10 + digits[digit] -%}
+      {%- endfor -%}
+      {%- set whole = (roundedWhole + 1) | numberformat("0") -%}
+      {%- set tenths = 0 -%}
+    {%- endif -%}
+    {%- if measurement | slice(0, 1) == "-" -%}-{%- endif -%}
+    {{- whole -}}.{{- tenths -}}
+  {%- elseif value is not null and value != (value ~ "") -%}
+    {{- value | numberformat("0.0") | replace({",": "."}) -}}
   {%- else -%}
-    {{- rounded | numberformat("0.0") | replace({",": "."}) -}}
+    {{- value -}}
   {%- endif -%}
 {%- endmacro -%}
 {%- macro formatPrice(value) -%}
@@ -117,7 +136,12 @@
           {% for attribute in attributes %}
           {% if attribute.name == "keywords" %}
           {% for val in attribute.values %}
-          {{ val.value | plainText }}{% if not loop.last %}, {% endif %}
+          {% set keywords = val.value | default("") | trim %}
+          {% set wrapper = keywords | split('(?i)^<div(?=[^>]*[ ]data-content-type[ ]*=)[^>]*>', 2) %}
+          {% if wrapper | length == 2 %}
+            {% set keywords = (wrapper | last | trim) | split('(?i)</div>$', 2) | first | trim %}
+          {% endif %}
+          {{ keywords }}{% if not loop.last %}, {% endif %}
           {% endfor %}
           {% endif %}
           {% endfor %}

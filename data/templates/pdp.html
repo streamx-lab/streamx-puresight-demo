@@ -1,5 +1,10 @@
 {%- macro formatMeasurement(value) -%}
-  {{- (value ~ "") | split('(?:[.]0+|(?<=[.][0-9]{1,})0+)$', 2) | first -}}
+  {%- set rounded = value | roundDecimal(1) -%}
+  {%- if rounded is null -%}
+    {{- value -}}
+  {%- else -%}
+    {{- rounded | numberformat("0.0") | replace({",": "."}) -}}
+  {%- endif -%}
 {%- endmacro -%}
 {%- macro formatPrice(value) -%}
   {%- if value == (value ~ "") -%}
@@ -83,7 +88,7 @@
         </p>
         <p class="text-gray-500">
           <span class="font-bold">Weight:</span>
-          {% for attribute in attributes %}{% if attribute.name == "weight" %}{% for val in attribute.values %}{{ val.value }}{% endfor %}{% endif %}{% endfor %}kg
+          {% for attribute in attributes %}{% if attribute.name == "weight" %}{% for val in attribute.values %}{{ formatMeasurement(val.value) }}{% endfor %}{% endif %}{% endfor %}kg
         </p>
         <p class="text-gray-500">
           <span class="font-bold">Size:</span>
@@ -112,7 +117,7 @@
           {% for attribute in attributes %}
           {% if attribute.name == "keywords" %}
           {% for val in attribute.values %}
-          {{ val.value | default("") }}{% if not loop.last %}, {% endif %}
+          {{ val.value | plainText }}{% if not loop.last %}, {% endif %}
           {% endfor %}
           {% endif %}
           {% endfor %}

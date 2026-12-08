@@ -1,0 +1,19 @@
+PUT /default/_mapping
+
+{
+  "properties": {
+    "payload": {
+      "properties": {
+        "sku": {
+          "type": "text",
+          "fields": {
+            "keyword": {
+              "type": "keyword",
+              "ignore_above": 256
+            }
+          }
+        }
+      }
+    }
+  }
+}

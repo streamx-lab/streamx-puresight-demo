@@ -16,3 +16,6 @@ clusters:
   eu-west-par-processing:
     enabled: true
     overlay: {}
+  ap-southeast-sin-edge:
+    enabled: true
+    overlay: {}

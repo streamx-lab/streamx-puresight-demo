@@ -22,3 +22,6 @@ clusters:
   us-west-lax-edge:
     enabled: false
     overlay: {}
+  ap-southeast-sin-edge:
+    enabled: true
+    overlay: {}

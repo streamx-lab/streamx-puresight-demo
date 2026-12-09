@@ -8,7 +8,7 @@ clusters:
     enabled: false
     overlay: {}
   eu-south-mil-edge:
-    enabled: true
+    enabled: false
     overlay: {}
   eu-south-mil-processing:
     enabled: false
